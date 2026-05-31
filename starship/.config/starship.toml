@@ -1,0 +1,60 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Clean, minimal, elegant prompt optimized for readability
+format = """
+$username $directory$git_branch$git_state$git_status$character
+$line_break"""
+
+palette = 'tokyo_night'
+
+[palettes.tokyo_night]
+bg = "#1a1b26"
+fg = "#c0caf5"
+blue = "#7aa2f7"
+cyan = "#7dcfff"
+green = "#9ece6a"
+purple = "#bb9af7"
+red = "#f7768e"
+yellow = "#e0af68"
+
+[username]
+style_user = "bold fg:purple"
+format = '[$user]($style_user) '
+show_always = false
+
+[directory]
+style = "fg:blue"
+format = '[$path]($style) '
+truncation_length = 2
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = " "
+style = "fg:cyan bold"
+format = '[$symbol$branch]($style) '
+
+[git_state]
+format = '([$state]($style)) '
+
+[git_status]
+format = '([$all_status]($style)) '
+style = "fg:red"
+
+[nodejs]
+disabled = true
+
+[python]
+disabled = true
+
+[rust]
+disabled = true
+
+[time]
+disabled = false
+time_format = "%R"
+format = '[$time]'
+
+[character]
+success_symbol = '❯ '
+error_symbol = '❯ '
+vicmd_symbol = '❮ '

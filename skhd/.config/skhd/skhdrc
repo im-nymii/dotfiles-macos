@@ -1,0 +1,84 @@
+# HyDE-style launcher and app shortcuts
+
+cmd - return: open -a WezTerm
+cmd + shift - t: open -n -a WezTerm
+alt - space: open -a Launchpad
+cmd - b: open -a Firefox
+cmd - e: open -a Finder
+
+# Window management
+
+cmd - q: yabai -m window --close
+cmd + shift - f: yabai -m window --toggle zoom-fullscreen
+cmd + shift - space: "$HOME/.config/skhd/toggle_window_float.sh"
+cmd + shift - b: yabai -m space --balance
+
+# Focus windows
+
+cmd - h: yabai -m window --focus west
+cmd - j: yabai -m window --focus south
+cmd - k: yabai -m window --focus north
+cmd - l: yabai -m window --focus east
+cmd - left: yabai -m window --focus west
+cmd - down: yabai -m window --focus south
+cmd - up: yabai -m window --focus north
+cmd - right: yabai -m window --focus east
+
+# Move windows
+
+cmd + shift - h: yabai -m window --swap west
+cmd + shift - j: yabai -m window --swap south
+cmd + shift - k: yabai -m window --swap north
+cmd + shift - l: yabai -m window --swap east
+cmd + shift - left: yabai -m window --swap west
+cmd + shift - down: yabai -m window --swap south
+cmd + shift - up: yabai -m window --swap north
+cmd + shift - right: yabai -m window --swap east
+
+# Warp windows
+
+cmd + ctrl - h: yabai -m window --warp west
+cmd + ctrl - j: yabai -m window --warp south
+cmd + ctrl - k: yabai -m window --warp north
+cmd + ctrl - l: yabai -m window --warp east
+
+# Resize windows
+
+alt + shift - left: yabai -m window --resize left:-50:0; yabai -m window --resize right:-50:0
+alt + shift - right: yabai -m window --resize left:50:0; yabai -m window --resize right:50:0
+alt + shift - up: yabai -m window --resize top:0:-50; yabai -m window --resize bottom:0:-50
+alt + shift - down: yabai -m window --resize top:0:50; yabai -m window --resize bottom:0:50
+
+# Workspaces
+
+cmd - 1: "$HOME/.config/skhd/focus_or_create_space.sh" 1
+cmd - 2: "$HOME/.config/skhd/focus_or_create_space.sh" 2
+cmd - 3: "$HOME/.config/skhd/focus_or_create_space.sh" 3
+cmd - 4: "$HOME/.config/skhd/focus_or_create_space.sh" 4
+cmd - 5: "$HOME/.config/skhd/focus_or_create_space.sh" 5
+cmd - 6: "$HOME/.config/skhd/focus_or_create_space.sh" 6
+cmd - 7: "$HOME/.config/skhd/focus_or_create_space.sh" 7
+cmd - 8: "$HOME/.config/skhd/focus_or_create_space.sh" 8
+cmd - 9: "$HOME/.config/skhd/focus_or_create_space.sh" 9
+cmd - 0: "$HOME/.config/skhd/focus_or_create_space.sh" 10
+cmd + shift - 1: yabai -m window --space 1
+cmd + shift - 2: yabai -m window --space 2
+cmd + shift - 3: yabai -m window --space 3
+cmd + shift - 4: yabai -m window --space 4
+cmd + shift - 5: yabai -m window --space 5
+cmd + shift - 6: yabai -m window --space 6
+cmd + shift - 7: yabai -m window --space 7
+cmd + shift - 8: yabai -m window --space 8
+cmd + shift - 9: yabai -m window --space 9
+cmd + shift - 0: yabai -m window --space 10
+cmd + ctrl - left: yabai -m space --focus prev
+cmd + ctrl - right: yabai -m space --focus next
+
+# Move window between spaces
+
+ctrl + cmd + shift - left: "$HOME/.config/skhd/move_window_to_space.sh" left; yabai -m window --swap west
+ctrl + cmd + shift - right: "$HOME/.config/skhd/move_window_to_space.sh" right; yabai -m window --swap east
+
+# Reload
+
+cmd + shift - r: yabai --restart-service && skhd --restart-service && sketchybar --restart-service
