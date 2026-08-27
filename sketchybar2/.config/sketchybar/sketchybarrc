@@ -128,6 +128,8 @@ sketchybar --add item clock right \
   --add item battery right \
   --set battery update_freq=120 script="$PLUGIN_DIR/battery.sh" \
   --subscribe battery system_woke power_source_change \
+  --add item network_speed right \
+  --set network_speed update_freq=2 script="$PLUGIN_DIR/network_speed.sh" \
   --add item swap e \
   icon="" \
   label.font="Hack Nerd Font:Italic:13.0" \

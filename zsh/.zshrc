@@ -66,4 +66,18 @@ fi
 
 ffetch
 alias http="python3 -m http.server"
+alias python="/opt/homebrew/bin/python3.13"
+alias python3="/opt/homebrew/bin/python3.13"
+alias pip="python3.13 -m pip"
 alias htb="cd /Users/charlotte/Documents/ctf/htb"
+alias proxy="proxychains4"
+alias msfconsole="/opt/metasploit-framework/bin/msfconsole"
+alias apt="brew"
+# bun completions
+[ -s "/Users/charlotte/.bun/_bun" ] && source "/Users/charlotte/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun/"
+export PATH="$BUN_INSTALL/bin:$PATH"
+export bun="$HOME/.bun/bin/bun"
+eval "$(rbenv init - zsh)"

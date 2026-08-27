@@ -2,17 +2,21 @@
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
 
   "logo": {
-    "source": "arch_small",
+    "type": "file",
+    "source": "~/.config/fastfetch/debian_lesbian.txt",
     "color": {
-      "1": "38;5;218",
-      "2": "38;5;211"
+      "1": "38;5;166",
+      "2": "38;5;215",
+      "3": "38;5;231",
+      "4": "38;5;175",
+      "5": "38;5;125"
     },
     "padding": {
-      "top": 3,
-      "left": 5,
-      "right": 5
+      "top": 2,
+      "left": 2,
+      "right": 3
     },
-    "printRemaining": false
+    "printRemaining": true
   },
 
   "display": {
@@ -36,8 +40,8 @@
     },
     {
       "type": "custom",
-      "key": "Mommy    ",
-      "format": "    Charlotte",
+      "key": "User     ",
+      "format": "     Charlotte is a Jester !",
       "outputColor": "38;5;211"
     },
     {
@@ -46,24 +50,38 @@
     },
     {
       "type": "custom",
-      "key": "unix     ",
-      "format": "macOS 15.4 24E248 arm64"
+      "key": "Linux    ",
+      "format": "Debian GNU/Linux 12 (bookworm) arm64"
     },
     {
-      "type": "kernel",
-      "key": "kernel   "
+      "type": "custom",
+      "key": "kernel   ",
+      "format": "Linux 6.1.0-21-arm64"
     },
     {
       "type": "uptime",
       "key": "uptime   "
     },
+	{
+	  "type": "cpu",
+	  "key": "cpu      "
+	},
+	{
+	  "type": "gpu",
+	  "key": "gpu      "
+	},
     {
       "type": "memory",
       "key": "memory   "
     },
+	{
+	  "type": "cpu",
+	  "key": "cpu      "
+	},
     {
-      "type": "packages",
-      "key": "packages "
+      "type": "command",
+      "key": "packages ",
+      "text": "a=$(brew list --formula 2>/dev/null | wc -l | tr -d ' '); s=$(brew list --cask 2>/dev/null | wc -l | tr -d ' '); echo \"$a (apt), $s (snap)\""
     },
 
     {
@@ -79,10 +97,42 @@
       "format": " "
     },
     {
-      "type": "separator",
-      "string": "─",
-      "outputColor": "38;5;211",
-      "times": 42
+      "type": "media",
+      "key": "playing  ",
+      "format": "{artist} ♡ {title}"
+    },
+    {
+      "type": "media",
+      "key": "source   ",
+      "format": "{player-name}"
+    },
+    {
+      "type": "custom",
+      "format": " "
+    },
+    {
+      "type": "command",
+      "key": "github   ",
+      "text": "C=/tmp/ff_gh_imnymii.json; [ -f \"$C\" ] && [ $(( $(date +%s) - $(stat -f %m \"$C\") )) -lt 900 ] || curl -s --max-time 2 https://api.github.com/users/im-nymii -o \"$C\"; echo '@im-nymii'"
+    },
+    {
+      "type": "command",
+      "key": "repos    ",
+      "text": "awk -F'[:,]' '/\"public_repos\"/{gsub(/ /,\"\",$2);print $2}' /tmp/ff_gh_imnymii.json"
+    },
+    {
+      "type": "command",
+      "key": "followers",
+      "text": "awk -F'[:,]' '/\"followers\"/{gsub(/ /,\"\",$2);print $2}' /tmp/ff_gh_imnymii.json"
+    },
+    {
+      "type": "command",
+      "key": "following",
+      "text": "awk -F'[:,]' '/\"following\"/{gsub(/ /,\"\",$2);print $2}' /tmp/ff_gh_imnymii.json"
+    },
+    {
+      "type": "custom",
+      "format": " "
     }
   ]
 }
